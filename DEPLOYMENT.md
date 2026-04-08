@@ -13,6 +13,23 @@ npm run test:ci
 npm run build
 ```
 
+## GitHub Pages Deployment
+
+This repository is configured to deploy to GitHub Pages at `copilot-nextjs-timer.victorbecerragit.dev`.
+
+Requirements:
+
+- The repository Pages source must be set to `GitHub Actions`.
+- The DNS record for `copilot-nextjs-timer.victorbecerragit.dev` must continue pointing to GitHub Pages.
+- The custom domain is committed via `public/CNAME`, so the static export includes it automatically.
+
+The deployment flow is:
+
+1. Push to `main`
+2. GitHub Actions runs lint, typecheck, tests, and build
+3. If verification passes, the workflow uploads `out/`
+4. GitHub Pages publishes the artifact to the custom domain
+
 ## Quick Deploy to Vercel (Recommended)
 
 The easiest way to deploy this Next.js app is using the [Vercel Platform](https://vercel.com).

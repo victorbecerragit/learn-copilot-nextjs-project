@@ -99,14 +99,18 @@ npm run build
 
 See [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
+When code lands on `main`, the same workflow also builds the static `out/` export and deploys it to GitHub Pages for the custom domain `copilot-nextjs-timer.victorbecerragit.dev`.
+
 ## Deployment
 
-This is a standard Next.js app and can be deployed on Vercel or any platform that supports `next build` and `next start`. For a basic production check locally:
+This repo is configured for GitHub Pages deployment using a static Next.js export. For a basic production check locally:
 
 ```bash
 npm run build
-npm start
+python3 -m http.server 3000 -d out
 ```
+
+If GitHub Pages is still configured to deploy from a branch, switch the Pages source to `GitHub Actions` in the repository settings so the workflow can publish `out/` directly.
 
 ## Contributing
 
