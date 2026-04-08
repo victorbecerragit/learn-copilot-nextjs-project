@@ -2,6 +2,34 @@
 
 This guide covers how to deploy the Pomodoro Timer application to various platforms.
 
+## Baseline Verification
+
+Before deploying from any platform, verify the app locally:
+
+```bash
+npm run lint
+npm run typecheck
+npm run test:ci
+npm run build
+```
+
+## GitHub Pages Deployment
+
+This repository is configured to deploy to GitHub Pages at `copilot-nextjs-timer.victorbecerragit.dev`.
+
+Requirements:
+
+- The repository Pages source must be set to `GitHub Actions`.
+- The DNS record for `copilot-nextjs-timer.victorbecerragit.dev` must continue pointing to GitHub Pages.
+- The custom domain is committed via `public/CNAME`, so the static export includes it automatically.
+
+The deployment flow is:
+
+1. Push to `main`
+2. GitHub Actions runs lint, typecheck, tests, and build
+3. If verification passes, the workflow uploads `out/`
+4. GitHub Pages publishes the artifact to the custom domain
+
 ## Quick Deploy to Vercel (Recommended)
 
 The easiest way to deploy this Next.js app is using the [Vercel Platform](https://vercel.com).
@@ -74,7 +102,7 @@ netlify deploy --prod
 Create a `Dockerfile`:
 
 ```dockerfile
-FROM node:18-alpine
+FROM node:20-alpine
 
 WORKDIR /app
 
@@ -185,7 +213,7 @@ export default withSentryConfig(config, {
 
 ### Build Fails
 
-1. Check Node.js version matches (^18.0.0)
+1. Check Node.js version matches `>=20.9.0`
 2. Verify all dependencies installed: `npm install`
 3. Check build locally: `npm run build`
 4. Review build logs in deployment platform

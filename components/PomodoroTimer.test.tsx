@@ -77,16 +77,8 @@ describe('PomodoroTimer', () => {
     const decreaseButtons = screen.getAllByRole('button', { name: '-' });
     const increaseButtons = screen.getAllByRole('button', { name: '+' });
 
-    // Filter only the +/- buttons (not Start, Stop, Reset)
-    const workBreakDecreaseButtons = decreaseButtons.filter(
-      (btn) => btn.className.includes('btn-primary')
-    );
-    const workBreakIncreaseButtons = increaseButtons.filter(
-      (btn) => btn.className.includes('btn-danger')
-    );
-
-    workBreakDecreaseButtons.forEach((button) => expect(button).not.toBeDisabled());
-    workBreakIncreaseButtons.forEach((button) => expect(button).not.toBeDisabled());
+    decreaseButtons.forEach((button) => expect(button).not.toBeDisabled());
+    increaseButtons.forEach((button) => expect(button).not.toBeDisabled());
   });
 
   it('calls onStart when Start button is clicked', async () => {
@@ -144,43 +136,67 @@ describe('PomodoroTimer', () => {
     expect(titleBefore).toBe(titleAfter);
   });
 
-  it('calls onIncreaseWork when work increase button is clicked', async () => {
-    const user = userEvent.setup();
-    render(<PomodoroTimer {...mockProps} />);
-    
-    const buttons = screen.getAllByRole('button', { name: '-' });
-    // First minus button is for work length
-    await user.click(buttons[0]);
-    expect(mockProps.onIncreaseWork).toHaveBeenCalledTimes(1);
-  });
-
   it('calls onDecreaseWork when work decrease button is clicked', async () => {
     const user = userEvent.setup();
     render(<PomodoroTimer {...mockProps} />);
     
-    const buttons = screen.getAllByRole('button', { name: '+' });
-    // First plus button is for work length
-    await user.click(buttons[0]);
+    const buttons = screen.getAllByRole('button', { name: '-' });
+    const workDecreaseButton = buttons[0];
+
+    expect(workDecreaseButton).toBeDefined();
+    if (!workDecreaseButton) {
+      throw new Error('Missing work decrease button');
+    }
+
+    await user.click(workDecreaseButton);
     expect(mockProps.onDecreaseWork).toHaveBeenCalledTimes(1);
   });
 
-  it('calls onIncreaseBreak when break increase button is clicked', async () => {
+  it('calls onIncreaseWork when work increase button is clicked', async () => {
     const user = userEvent.setup();
     render(<PomodoroTimer {...mockProps} />);
     
-    const buttons = screen.getAllByRole('button', { name: '-' });
-    // Second minus button is for break length
-    await user.click(buttons[1]);
-    expect(mockProps.onIncreaseBreak).toHaveBeenCalledTimes(1);
+    const buttons = screen.getAllByRole('button', { name: '+' });
+    const workIncreaseButton = buttons[0];
+
+    expect(workIncreaseButton).toBeDefined();
+    if (!workIncreaseButton) {
+      throw new Error('Missing work increase button');
+    }
+
+    await user.click(workIncreaseButton);
+    expect(mockProps.onIncreaseWork).toHaveBeenCalledTimes(1);
   });
 
   it('calls onDecreaseBreak when break decrease button is clicked', async () => {
     const user = userEvent.setup();
     render(<PomodoroTimer {...mockProps} />);
     
-    const buttons = screen.getAllByRole('button', { name: '+' });
-    // Second plus button is for break length
-    await user.click(buttons[1]);
+    const buttons = screen.getAllByRole('button', { name: '-' });
+    const breakDecreaseButton = buttons[1];
+
+    expect(breakDecreaseButton).toBeDefined();
+    if (!breakDecreaseButton) {
+      throw new Error('Missing break decrease button');
+    }
+
+    await user.click(breakDecreaseButton);
     expect(mockProps.onDecreaseBreak).toHaveBeenCalledTimes(1);
+  });
+
+  it('calls onIncreaseBreak when break increase button is clicked', async () => {
+    const user = userEvent.setup();
+    render(<PomodoroTimer {...mockProps} />);
+    
+    const buttons = screen.getAllByRole('button', { name: '+' });
+    const breakIncreaseButton = buttons[1];
+
+    expect(breakIncreaseButton).toBeDefined();
+    if (!breakIncreaseButton) {
+      throw new Error('Missing break increase button');
+    }
+
+    await user.click(breakIncreaseButton);
+    expect(mockProps.onIncreaseBreak).toHaveBeenCalledTimes(1);
   });
 });

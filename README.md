@@ -1,223 +1,120 @@
 # Pomodoro Timer App
 
-A modern, interactive Pomodoro Timer application built with **Next.js**, **TypeScript**, and **React**. This productivity tool helps you manage your work and break sessions using the proven Pomodoro Technique.
-
-## Features
-
-- ⏱️ **Countdown Timer** - Visual timer display with minutes and seconds
-- 🔄 **Work/Break Sessions** - Automatic switching between work (25 min default) and break (5 min default) sessions
-- ⚙️ **Customizable Durations** - Adjust work and break session lengths with intuitive +/- buttons
-- ▶️ **Start/Stop/Reset Controls** - Full control over timer operations
-- 🎨 **Beautiful UI** - Modern gradient design with smooth animations
-- 📱 **Responsive Design** - Works seamlessly on desktop and mobile devices
-- 🔔 **Session Alerts** - Real-time notifications about current session state
-- ✅ **Fully Tested** - Comprehensive Jest test suite with 19+ passing tests
+A Pomodoro timer built with Next.js, React, and TypeScript. It supports configurable work and break lengths, start/stop/reset controls, automatic session switching, and a small Jest test suite for the UI and timer behavior.
 
 ## Tech Stack
 
-- **Framework**: [Next.js 16.1.6](https://nextjs.org/) - React meta framework for production
-- **Language**: [TypeScript](https://www.typescriptlang.org/) - Type-safe JavaScript
-- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/) - Utility-first CSS framework
-- **Testing**: Jest, React Testing Library, @testing-library/user-event
-- **Code Quality**: ESLint
+- Next.js 16
+- React 19
+- TypeScript 5
+- Tailwind CSS 4
+- Jest + Testing Library
+- ESLint 9
 
-## Quick Start
+## Prerequisites
 
-### Prerequisites
+- Node.js 20.9 or newer
+- npm 10 or newer
 
-- **Node.js** v18 or higher
-- **npm** or **yarn**
-
-### Installation
+## Getting Started
 
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/learn-nextjs-pomodoro.git
+git clone https://github.com/victorbecerra/learn-nextjs-pomodoro.git
 cd learn-nextjs-pomodoro
-
-# Install dependencies
 npm install
-
-# Run development server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open http://localhost:3000.
 
-## Available Scripts
+## Local Verification Before Commit
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start development server (hot reload) |
-| `npm run build` | Build for production |
-| `npm start` | Start production server |
-| `npm test` | Run tests once |
-| `npm run test:watch` | Run tests in watch mode |
-| `npm run test:coverage` | Generate test coverage report |
-| `npm run lint` | Check code quality with ESLint |
-
-## Project Structure
-
-```
-src/pomodoro-app/
-├── app/                      # Next.js app directory
-│   ├── layout.tsx           # Root layout with metadata
-│   ├── page.tsx             # Main page with timer logic
-│   └── globals.css          # Global styles
-├── components/              # React components
-│   ├── Alert.tsx            # Alert notifications
-│   ├── Button.tsx           # Reusable button component
-│   ├── Controls.tsx         # Start/Stop/Reset controls
-│   ├── LengthSetting.tsx    # Duration adjustment controls
-│   ├── PomodoroTimer.tsx    # Main timer component
-│   ├── TimerDisplay.tsx     # Countdown display
-│   └── *.test.tsx           # Component tests
-├── public/                  # Static assets
-├── jest.config.js           # Jest configuration
-├── jest.setup.js            # Jest setup file
-├── tsconfig.json            # TypeScript configuration
-├── next.config.ts           # Next.js configuration
-├── tailwind.config.ts       # Tailwind CSS configuration
-├── postcss.config.mjs       # PostCSS configuration
-└── package.json             # Project dependencies
-```
-
-## How to Use
-
-1. **Start the Timer** - Click "Start" to begin a 25-minute work session
-2. **Adjust Duration** - Use +/- buttons to change work and break durations
-3. **Pause/Resume** - Click "Stop" to pause, "Start" again to resume
-4. **Reset Session** - Click "Reset" to return to the initial state
-5. **Auto-Switch** - Timer automatically switches between work and break sessions
-
-## Testing
-
-This project includes comprehensive tests using Jest and React Testing Library:
+Run the same checks locally that CI runs:
 
 ```bash
-# Run all tests
+npm run lint
+npm run typecheck
+npm run test:ci
+npm run build
+```
+
+For day-to-day development:
+
+```bash
 npm test
-
-# Run tests in watch mode (re-runs on file changes)
 npm run test:watch
-
-# Generate coverage report
 npm run test:coverage
 ```
 
-### Test Coverage
+## Available Scripts
 
-- ✅ 19 test cases covering all components
-- ✅ User interaction tests
-- ✅ Component rendering tests
-- ✅ State management tests
-- ✅ Integration tests
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Create a production build |
+| `npm start` | Run the production build locally |
+| `npm run lint` | Run ESLint with zero warnings allowed |
+| `npm run lint:fix` | Auto-fix lint issues when possible |
+| `npm run typecheck` | Run the TypeScript compiler without emitting files |
+| `npm test` | Run the Jest suite |
+| `npm run test:watch` | Run Jest in watch mode |
+| `npm run test:coverage` | Run tests with coverage output |
+| `npm run test:ci` | Run CI-style tests with coverage |
 
-### Running Tests in VS Code
+## Project Structure
 
-We recommend installing the [Jest Runner](https://marketplace.visualstudio.com/items?itemName=firsttris.vscode-jest-runner) extension to run tests directly from the editor.
+```text
+app/
+	globals.css
+	layout.tsx
+	page.tsx
+	page.test.tsx
+components/
+	Alert.tsx
+	Button.tsx
+	Controls.tsx
+	LengthSetting.tsx
+	PomodoroTimer.tsx
+	PomodoroTimer.test.tsx
+	TimerDisplay.tsx
+public/
+```
 
-## Component Architecture
+## Testing Notes
 
-### Optimizations
+- The component tests cover rendering, button behavior, and alert state.
+- The page-level tests cover timer-length synchronization in the main stateful page.
+- Coverage thresholds are enforced in Jest so CI fails if test coverage drops too far.
 
-All components are optimized for performance:
-- **React.memo** - Prevents unnecessary re-renders
-- **useCallback** - Memoized functions to prevent recreation
-- **Consistent patterns** - Standardized across all components
+## CI
 
-### Component Responsibilities
+GitHub Actions runs on pushes to `main` and on pull requests. The workflow installs dependencies with `npm ci` and runs:
 
-| Component | Purpose |
-|-----------|---------|
-| **PomodoroTimer** | Main container managing timer state and rendering |
-| **TimerDisplay** | Shows countdown and session type (Work/Break) |
-| **Controls** | Start, Stop, Reset buttons |
-| **LengthSetting** | Adjust work and break durations |
-| **Button** | Reusable button with variants (primary, secondary, danger) |
-| **Alert** | Session notifications |
+```bash
+npm run lint
+npm run typecheck
+npm run test:ci
+npm run build
+```
 
-## Styling
+See [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
-The project uses:
-- **Tailwind CSS** for responsive layout and utility classes
-- **Custom CSS** for component-specific styling
-- **Gradient backgrounds** for visual appeal
-- **Accessible color contrast** for readability
+When code lands on `main`, the same workflow also builds the static `out/` export and deploys it to GitHub Pages for the custom domain `copilot-nextjs-timer.victorbecerragit.dev`.
 
 ## Deployment
 
-### Deploy to Vercel (Recommended)
+This repo is configured for GitHub Pages deployment using a static Next.js export. For a basic production check locally:
 
 ```bash
-# Install Vercel CLI
-npm i -g vercel
-
-# Deploy
-vercel
+npm run build
+python3 -m http.server 3000 -d out
 ```
 
-The easiest and fastest way to deploy a Next.js app is using the [Vercel Platform](https://vercel.com).
-
-### Deploy to Other Platforms
-
-This app can be deployed to any platform that supports Node.js:
-- Netlify
-- Railway
-- Render
-- Digital Ocean
-- AWS Amplify
-- Google Cloud Run
-- Docker containers
-
-See the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-## Future Enhancements
-
-- 🔊 Sound notifications when sessions end
-- 🌙 Dark mode support
-- 📊 Session history and statistics
-- ⏲️ Multiple timer presets
-- 🎛️ Volume control for notifications
-- 💾 LocalStorage persistence for settings
-- 📤 Export session logs
+If GitHub Pages is still configured to deploy from a branch, switch the Pages source to `GitHub Actions` in the repository settings so the workflow can publish `out/` directly.
 
 ## Contributing
 
-Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Make your changes
-4. Write/update tests
-5. Commit your changes (`git commit -m 'Add amazing feature'`)
-6. Push to the branch (`git push origin feature/amazing-feature`)
-7. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Author
-
-Created as a learning project with Next.js and GitHub Copilot.
-
-## Acknowledgments
-
-- [Next.js Documentation](https://nextjs.org/docs)
-- [React Documentation](https://react.dev)
-- [Tailwind CSS](https://tailwindcss.com)
-- [Testing Library](https://testing-library.com)
-- [Pomodoro Technique](https://en.wikipedia.org/wiki/Pomodoro_Technique)
-
-## Support & Issues
-
-If you encounter any issues or have suggestions, please [open an issue](https://github.com/yourusername/learn-nextjs-pomodoro/issues) on GitHub.
-
-## Roadmap
-
-- [ ] Add sound notifications
-- [ ] Implement dark mode
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the local workflow and contribution expectations.
 - [ ] Add session history
 - [ ] Create mobile app with React Native
 - [ ] Add notification badges

@@ -32,14 +32,14 @@ const LengthSetting: React.FC<LengthSettingProps> = React.memo(
       <div className="flex justify-center items-center space-x-2">
         <Button 
           label="-" 
-          onClick={onIncrease} 
+          onClick={onDecrease} 
           variant="primary" 
           disabled={isDisabled} 
         />
         <span className="text-xl font-semibold min-w-[3rem] text-center">{length}</span>
         <Button 
           label="+" 
-          onClick={onDecrease} 
+          onClick={onIncrease} 
           variant="danger" 
           disabled={isDisabled} 
         />
